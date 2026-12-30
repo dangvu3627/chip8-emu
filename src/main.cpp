@@ -1,6 +1,7 @@
 #include "chip8.hpp"
 #include "platform.hpp"
 #include <chrono>
+#include <functional>
 #include <iostream>
 #include <ratio>
 
@@ -11,7 +12,7 @@ int main(int argc, char **argv) {
   }
 
   int videoScale = std::stoi(argv[1]);
-  int cycleDelay = std::stoi(argv[2]);
+  float cycleDelay = std::stoi(argv[2]);
   char const* filename = argv[3];
 
   const float TIMER_DELAY_MS = 1000.0f / 60.0f; // 60Hz
@@ -35,22 +36,22 @@ int main(int argc, char **argv) {
   while (!quit) {
     auto currentTime = std::chrono::high_resolution_clock::now();
 
-      float timerDt = std::chrono::duration<float, std::milli>
-      (currentTime - lastTimerTime).count();
-      if (timerDt > TIMER_DELAY_MS) {
-        lastTimerTime = currentTime;
-        quit = platform.ProcessInput(chip8.keypad);
-        chip8.UpdateTimers();  
-        platform.Update(chip8.video, videoPitch);
-      }
+    float timerDt = std::chrono::duration<float, std::milli>
+    (currentTime - lastTimerTime).count();
+    if (timerDt > TIMER_DELAY_MS) {     
+      quit = platform.ProcessInput(chip8.keypad);
+      chip8.UpdateTimers();  
+      platform.Update(chip8.video, videoPitch);
 
-    float dt = std::chrono::duration<float, std::milli>
+      lastTimerTime = currentTime;
+    }
+
+    float cycleDt = std::chrono::duration<float, std::milli>
     (currentTime - lastCycleTime).count();
-		if (dt > cycleDelay)
-		{
-			lastCycleTime = currentTime;
-
+		if (cycleDt > cycleDelay) {   
 			chip8.Cycle();
+
+      lastCycleTime = currentTime;
 		}
 	}
 
