@@ -2,6 +2,7 @@
 #include "platform.hpp"
 #include <chrono>
 #include <iostream>
+#include <ratio>
 
 int main(int argc, char **argv) {
   if (argc != 4) {
@@ -12,6 +13,8 @@ int main(int argc, char **argv) {
   int videoScale = std::stoi(argv[1]);
   int cycleDelay = std::stoi(argv[2]);
   char const* filename = argv[3];
+
+  const float TIMER_DELAY_MS = 1000.0f / 60.0f; // 60Hz
 
   // Setup graphic interface
   Platform platform("CHIP-8 Emulator", VIDEO_WIDTH * videoScale, VIDEO_HEIGHT * videoScale, VIDEO_WIDTH, VIDEO_HEIGHT);
@@ -41,8 +44,12 @@ int main(int argc, char **argv) {
 
 			chip8.Cycle();
 
-      chip8.UpdateTimers();
-
+      float timerDt = std::chrono::duration<float, std::milli>
+      (currentTime - lastCycleTime).count();
+      if (timerDt > TIMER_DELAY_MS) {
+        chip8.UpdateTimers();  
+      }
+      
 			platform.Update(chip8.video, videoPitch);
 		}
 	}
