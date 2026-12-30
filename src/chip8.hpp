@@ -19,7 +19,7 @@ class Chip8 {
     void Cycle();
 
     uint8_t keypad[KEYPAD_COUNT] {};
-    uint32_t video[VIDEO_WIDTH * VIDEO_HEIGHT];
+    uint32_t video[VIDEO_WIDTH * VIDEO_HEIGHT] {};
     
   private:
     uint16_t opcode {}; // 35 16-bit instructions

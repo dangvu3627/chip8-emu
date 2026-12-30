@@ -28,9 +28,10 @@ unsigned char chip8_fontset[FONTSET_SZ] =
 };
 
 Chip8::Chip8() 
-      : randGen(std::chrono::system_clock::now().time_since_epoch().count()),
-        randByte(0, 255U),
-        pc{START_ADDRESS}
+      : pc{START_ADDRESS},
+        randGen(std::chrono::system_clock::now().time_since_epoch().count()),
+        randByte(0, 255U)
+        
 {
   for (long i = 0; i < FONTSET_SZ; ++i) {
     mem[FONTSET_START_ADDRESS + i] = chip8_fontset[i];
