@@ -254,9 +254,11 @@ void Chip8::OP_8xy5() {
 void Chip8::OP_8xy6() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
-  reg[0xF] = (reg[Vx] & 0x01u); // Take LSB
+  uint8_t LSB = (reg[Vx] & 0x01u); // Take LSB
 
   reg[Vx] >>= 1;
+
+  reg[0xF] = LSB;
 }
 
 // Set Vx = Vy - Vx, VF = NOT borrow
@@ -276,9 +278,11 @@ void Chip8::OP_8xy7() {
 void Chip8::OP_8xyE() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
-  reg[0xF] = (reg[Vx] & 0x80) >> 7u; // Take MSB
+  uint8_t MSB = (reg[Vx] & 0x80) >> 7u; // Take MSB
 
   reg[Vx] <<= 1;
+
+  reg[0xF] = MSB;
 }
 
 // Skip next instruction if Vx != Vy
