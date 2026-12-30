@@ -1,38 +1,49 @@
-
-
-// unsigned short opcode;
-// unsigned char memory[4096];
-// unsigned char V[16];
-// unsigned short I;
-// unsigned short pc;
-
-chip8 myChip8;
+#include "chip8.hpp"
+#include "platform.hpp"
+#include <chrono>
+#include <iostream>
 
 int main(int argc, char **argv) {
-  // Set up render sys and register input callback
-
-  setupGraphics();
-  setupInput();
-
-  // Initialize Chip8 sys and load game in memory
-  myChip8.initialize();
-  myChip8.loadgame("pong");
-
-  // Emulation loop
-  for (;;) {
-    // Emulate 1 cycle
-    myChip8.emulateCycle();
-
-    // If the draw flag is set, update the screen
-    if ( myChip8.drawFlag ) {
-      drawGraphics();
-    }
-
-    myChip8.setKeys();
+  if (argc != 4) {
+    std::cerr << "Usage " << argv[0] << " <Scale> <Delay> <ROM>\n";
+    std::exit(EXIT_FAILURE);
   }
 
-  return 0;
+  int videoScale = std::stoi(argv[1]);
+  int cycleDelay = std::stoi(argv[2]);
+  char const* filename = argv[3];
+
+  // Setup graphic interface
+  Platform platform("CHIP-8 Emulator", VIDEO_WIDTH * videoScale, VIDEO_HEIGHT * videoScale, VIDEO_WIDTH, VIDEO_HEIGHT);
+
+  // Setup Chip8
+  Chip8 chip8;
+
+  // Setup game file
+  chip8.loadROM(filename);
+  
+  int videoPitch = sizeof(chip8.video[0]) * VIDEO_WIDTH;
+
+  auto lastCycleTime = std::chrono::high_resolution_clock::now();
+  bool quit = false;
+  
+  // Emulation loop
+  while (!quit) {
+    quit = platform.ProcessInput(chip8.keypad);
+
+    auto currentTime = std::chrono::high_resolution_clock::now();
+    float dt = std::chrono::duration<float, std::milli>
+    (currentTime - lastCycleTime).count();
+
+		if (dt > cycleDelay)
+		{
+			lastCycleTime = currentTime;
+
+			chip8.Cycle();
+
+			platform.Update(chip8.video, videoPitch);
+		}
+	}
+
+	return 0;
 }
-
-
-
