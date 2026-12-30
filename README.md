@@ -2,10 +2,23 @@
 
 An C++ implementation of the 1970 COSMAC VIP CHIP-8.
 
+
 ## Demo
 [Demo will be added later]
 
 ## Features
+Display is in simple black & white, I haven't experimented with other color pallete yet.
+
+Keyboard input is configured as:
+```bash
+1234/
+QWER/
+ASDF/
+ZXCV
+```
+
+Some games seem to have different keybinds and won't work with current configuration, I will have a look into it soon.
+
 This implementation had all 35 opcodes and modified to match original CHIP-8 quirks:
 - Reset Register VF        (opcode: 8xy1/8xy2/8xy3)
 - Incremennt index memory  (opcode: Fx55/Fx65)
@@ -14,14 +27,23 @@ This implementation had all 35 opcodes and modified to match original CHIP-8 qui
 - Shifting                 (opcode: 8xy6/8xyE)
 - Jumping                  (opcode: Bnnn/Bxnn)
 
+Audio is currently not implemented.
+
 ### Prerequisites
 - CMake 3.16+, C++ 17
 - [SDL2](https://github.com/libsdl-org/SDL.git)
 
-## Usage
+## Building & Installation
 ```bash
+git clone [this]
+cd [this]
 cmake -B build
 cmake --build build
+```
+
+
+## Usage
+```bash
 ./build/chip8 [Scale] [Delay] [ROM]
 ```
 - Scale: Sizing display window. I found 10-20 is a good value.
@@ -30,8 +52,4 @@ cmake --build build
 
 ## Acknowledgements
 - Tutorials: [this one] (https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/) and [this one](https://austinmorlan.com/posts/chip8_emulator/#how-does-a-cpu-work). Thanks Austin Morlan for a very detailed explanation on low-level programming concepts!
-- Test suite: [A comprehensive suite from Timendus] (https://github.com/Timendus/chip8-test-suite).
-
-
-
-
+- Test suite: [A comprehensive test suite from Timendus] (https://github.com/Timendus/chip8-test-suite).
