@@ -32,6 +32,7 @@ class Chip8 {
     uint8_t sp {}; 
     uint8_t delayTimer {};
     uint8_t soundTimer {};
+    bool waitForVblank = false;
 
     std::default_random_engine randGen;
     std::uniform_int_distribution<uint8_t> randByte;

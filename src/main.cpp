@@ -28,6 +28,7 @@ int main(int argc, char **argv) {
   int videoPitch = sizeof(chip8.video[0]) * VIDEO_WIDTH;
 
   auto lastCycleTime = std::chrono::high_resolution_clock::now();
+  auto lastTimerTime = lastCycleTime;
   bool quit = false;
   
   // Emulation loop
@@ -45,12 +46,12 @@ int main(int argc, char **argv) {
 			chip8.Cycle();
 
       float timerDt = std::chrono::duration<float, std::milli>
-      (currentTime - lastCycleTime).count();
+      (currentTime - lastTimerTime).count();
       if (timerDt > TIMER_DELAY_MS) {
+        lastTimerTime = currentTime;
         chip8.UpdateTimers();  
+          platform.Update(chip8.video, videoPitch);
       }
-      
-			platform.Update(chip8.video, videoPitch);
 		}
 	}
 

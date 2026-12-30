@@ -205,6 +205,8 @@ void Chip8::OP_8xy1() {
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
   reg[Vx] |= reg[Vy];
+
+  reg[0xF] = 0;
 }
 
 // Set Vx = Vx AND Vy
@@ -213,6 +215,8 @@ void Chip8::OP_8xy2() {
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
   reg[Vx] &= reg[Vy];
+
+  reg[0xF] = 0;
 }
 
 // Set Vx = Vx XOR Vy
@@ -221,6 +225,8 @@ void Chip8::OP_8xy3() {
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
   reg[Vx] ^= reg[Vy];
+
+  reg[0xF] = 0;
 }
 
 // Set Vx = Vx + Vy, sef VF = carry
@@ -250,13 +256,14 @@ void Chip8::OP_8xy5() {
   reg[0xF] = notBorrow;
 }
 
-// Set Vx = Vx SHR 1
+// Set Vx = Vy SHR 1, VF = LSB of Vy
 void Chip8::OP_8xy6() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
+  uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
-  uint8_t LSB = (reg[Vx] & 0x01u); // Take LSB
+  uint8_t LSB = (reg[Vy] & 0x01u); // Take LSB
 
-  reg[Vx] >>= 1;
+  reg[Vx] = reg[Vy] >> 1u;
 
   reg[0xF] = LSB;
 }
@@ -274,13 +281,14 @@ void Chip8::OP_8xy7() {
   reg[0xF] = notBorrow;
 }
 
-// Set Vx = Vx SHL 1
+// Set Vx = Vy SHL 1, VF = MSB of Vy
 void Chip8::OP_8xyE() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
+  uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
-  uint8_t MSB = (reg[Vx] & 0x80) >> 7u; // Take MSB
+  uint8_t MSB = (reg[Vy] & 0x80) >> 7u; // Take MSB
 
-  reg[Vx] <<= 1;
+  reg[Vx] = reg[Vy] << 1u;
 
   reg[0xF] = MSB;
 }
@@ -351,6 +359,7 @@ void Chip8::OP_Dxyn() {
 
         // Essentially XOR sprite pixel
         *screenPixel ^= 0xFFFFFFFF;
+        waitForVblank = true;
       }
     }
   }
@@ -448,21 +457,27 @@ void Chip8::OP_Fx33() {
 }
 
 // Store V0 -> Vx in mem start at location I (inclusive)
+// increment I afterward
 void Chip8::OP_Fx55() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
   for (int i = 0; i <= Vx; ++i) {
     mem[index + i] = reg[i];
   }
+
+  index += Vx + 1;
 }
 
 // Read V0 -> Vx from mem start at location I (inclusive)
+// increment I afterward
 void Chip8::OP_Fx65() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
   for (int i = 0; i <= Vx; ++i) {
     reg[i] = mem[index + i];
   }
+
+  index += Vx + 1;
 }
 
 void Chip8::Table0() {
@@ -489,6 +504,8 @@ void Chip8::TableF () {
 void Chip8::OP_NULL() {}
 
 void Chip8::Cycle() {
+  if (waitForVblank) return;
+  
   // Fetch
   opcode = (mem[pc] << 8u) | mem[pc + 1];
 
@@ -500,6 +517,8 @@ void Chip8::Cycle() {
 }
 
 void Chip8::UpdateTimers() {
+  waitForVblank = false;
+  
   // Decrement timer if set
   if (delayTimer > 0) {
     --delayTimer;
