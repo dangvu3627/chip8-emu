@@ -41,6 +41,8 @@ int main(int argc, char **argv) {
 
 			chip8.Cycle();
 
+      chip8.UpdateTimers();
+
 			platform.Update(chip8.video, videoPitch);
 		}
 	}

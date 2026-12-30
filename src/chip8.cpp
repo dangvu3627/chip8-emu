@@ -279,7 +279,7 @@ void Chip8::OP_9xy0() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
-  if (Vx != Vy) {
+  if (reg[Vx] != reg[Vy]) {
     pc += 2;
   }
 }
@@ -321,9 +321,13 @@ void Chip8::OP_Dxyn() {
   reg[0xF] = 0;
 
   for (int row = 0; row < height; ++row) {
+    if (yPos + row >= VIDEO_HEIGHT) break;
+
     uint8_t spriteByte = mem[index + row];
 
     for (int col = 0; col < 8; ++col) {
+      if (xPos + col >= VIDEO_WIDTH) break;
+
       uint8_t spritePixel = spriteByte & (0x80 >> col); // Extract each bit
       uint32_t* screenPixel = &video[(yPos + row) * VIDEO_WIDTH + (xPos + col)];
 
@@ -482,7 +486,9 @@ void Chip8::Cycle() {
 
   // Decode & Execute
   ( (*this).*(table[(opcode & 0xF000u) >> 12u]) ) ();
+}
 
+void Chip8::UpdateTimers() {
   // Decrement timer if set
   if (delayTimer > 0) {
     --delayTimer;

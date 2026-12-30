@@ -17,6 +17,7 @@ class Chip8 {
     Chip8();
     void loadROM(char const* filename);
     void Cycle();
+    void UpdateTimers();
 
     uint8_t keypad[KEYPAD_COUNT] {};
     uint32_t video[VIDEO_WIDTH * VIDEO_HEIGHT] {};
