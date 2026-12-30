@@ -33,25 +33,24 @@ int main(int argc, char **argv) {
   
   // Emulation loop
   while (!quit) {
-    quit = platform.ProcessInput(chip8.keypad);
-
     auto currentTime = std::chrono::high_resolution_clock::now();
-    float dt = std::chrono::duration<float, std::milli>
-    (currentTime - lastCycleTime).count();
-
-		if (dt > cycleDelay)
-		{
-			lastCycleTime = currentTime;
-
-			chip8.Cycle();
 
       float timerDt = std::chrono::duration<float, std::milli>
       (currentTime - lastTimerTime).count();
       if (timerDt > TIMER_DELAY_MS) {
         lastTimerTime = currentTime;
+        quit = platform.ProcessInput(chip8.keypad);
         chip8.UpdateTimers();  
-          platform.Update(chip8.video, videoPitch);
+        platform.Update(chip8.video, videoPitch);
       }
+
+    float dt = std::chrono::duration<float, std::milli>
+    (currentTime - lastCycleTime).count();
+		if (dt > cycleDelay)
+		{
+			lastCycleTime = currentTime;
+
+			chip8.Cycle();
 		}
 	}
 
