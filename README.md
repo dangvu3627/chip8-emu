@@ -41,7 +41,6 @@ cmake -B build
 cmake --build build
 ```
 
-
 ## Usage
 ```bash
 ./build/chip8 [Scale] [Delay] [ROM]
@@ -49,6 +48,9 @@ cmake --build build
 - Scale: Sizing display window. I found 10-20 is a good value.
 - Delay: CPU cycle time in ms (how fast your game will run). You can choose any values from 0 to 3.
 - ROM: Your game file. Some tested games are included below.
+
+## Tested Game
+[Will added later]
 
 ## Acknowledgements
 - Tutorials: [Muller's post](https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/) and [Austin Morlan's blog post](https://austinmorlan.com/posts/chip8_emulator/#how-does-a-cpu-work). Thanks Austin Morlan for a very detailed explanation on low-level programming concepts!
