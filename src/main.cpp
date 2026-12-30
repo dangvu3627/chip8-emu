@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
   const float TIMER_DELAY_MS = 1000.0f / 60.0f; // 60Hz
 
   if (cycleDelay > 3 || cycleDelay <= 0) {
-    std::cout << "CPU Delay out of range, game will now run at 2ms delay\n";
+    std::cout << "CPU Delay range [0.1, 2.0], emulator will now run at 2.0ms delay\n";
   } // 500Hz fallback
 
   // Setup graphic interface
