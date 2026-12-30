@@ -65,6 +65,7 @@ Chip8::Chip8()
     tableF[i] = &Chip8::OP_NULL;
   }
 
+  // Fill sub-tables with indexable opcode
   table0[0x0] = &Chip8::OP_00E0;
   table0[0xE] = &Chip8::OP_00EE;
 
@@ -448,7 +449,6 @@ void Chip8::OP_Fx65() {
   }
 }
 
-
 void Chip8::Table0() {
   // Basically call the right opcode function
   // (*this) is Chip8
@@ -471,3 +471,23 @@ void Chip8::TableF () {
 }
 
 void Chip8::OP_NULL() {}
+
+void Chip8::Cycle() {
+  // Fetch
+  opcode = (mem[pc] << 8u) | mem[pc + 1];
+
+  // Increment pc by 2 (move to next instruction)
+  pc += 2;
+
+  // Decode & Execute
+  ( (*this).*(table[(opcode & 0xF000u) >> 12u]) ) ();
+
+  // Decrement timer if set
+  if (delayTimer > 0) {
+    --delayTimer;
+  }
+
+  if (soundTimer > 0) {
+    --soundTimer;
+  }
+}
