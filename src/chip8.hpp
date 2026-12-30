@@ -66,28 +66,5 @@ class Chip8 {
     Chip8Func table8[0xE + 1];
     Chip8Func tableE[0xE + 1];
     Chip8Func tableF[0x65 + 1];
-
-    void Table0() {
-      // Basically call the right opcode function
-      // (*this) is Chip8
-      // *table0[...] is the OP_0.. func
-      // rightmost () calls the function
-      // E.g: (Chip8.OP_00E0) () -> Function call 
-      ( (*this).*(table0[opcode & 0x000Fu]) ) ();
-    }
-
-    void Table8 () {
-      ( (*this).*(table8[opcode & 0x000Fu]) ) ();
-    }
-
-    void TableE () {
-      ( (*this).*(tableE[opcode & 0x000Fu]) ) ();
-    }
-
-    void TableF () {
-      ( (*this).*(tableF[opcode & 0x00FFu]) ) ();
-    }
-
-    void OP_NULL() {}
-
 };
+
