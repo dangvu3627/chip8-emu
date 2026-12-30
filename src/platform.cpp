@@ -1,3 +1,4 @@
+#include "platform.hpp"
 #include <SDL.h>
 #include <array>
 
@@ -21,56 +22,49 @@ constexpr std::array<SDL_Scancode, 16> KEYMAP = {
   
 };
 
-class Platform {
-  public:
-    Platform(char const* title, int windowWidth, int windowHeight, int textureWidth, int textureHeight) {
-      SDL_Init(SDL_INIT_VIDEO);
 
-      window = SDL_CreateWindow(
-        title, 0, 0, windowWidth, windowHeight, SDL_WINDOW_SHOWN);
+Platform::Platform(char const* title, int windowWidth, int windowHeight, int textureWidth, int textureHeight) {
+  SDL_Init(SDL_INIT_VIDEO);
 
-      renderer = SDL_CreateRenderer(
-        window, -1, SDL_RENDERER_ACCELERATED);
+  window = SDL_CreateWindow(
+    title, 0, 0, windowWidth, windowHeight, SDL_WINDOW_SHOWN);
 
-      texture = SDL_CreateTexture(
-        renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, textureWidth, textureHeight);
-    }
+  renderer = SDL_CreateRenderer(
+    window, -1, SDL_RENDERER_ACCELERATED);
 
-    ~Platform() {
-      SDL_DestroyTexture(texture);
-      SDL_DestroyRenderer(renderer);
-      SDL_DestroyWindow(window);
-      SDL_Quit();
-    }
+  texture = SDL_CreateTexture(
+    renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, textureWidth, textureHeight);
+}
 
-    void Update(void const* buffer, int pitch) {
-      SDL_UpdateTexture(texture, nullptr, buffer, pitch);
-      SDL_RenderClear(renderer);
-      SDL_RenderCopy(renderer, texture, nullptr, nullptr);
-      SDL_RenderPresent(renderer);
-    }
+Platform::~Platform() {
+  SDL_DestroyTexture(texture);
+  SDL_DestroyRenderer(renderer);
+  SDL_DestroyWindow(window);
+  SDL_Quit();
+}
 
-    bool ProcessInput(uint8_t* keys) {
-      bool quit = false;
-      SDL_Event event;
+void Platform::Update(void const* buffer, int pitch) {
+  SDL_UpdateTexture(texture, nullptr, buffer, pitch);
+  SDL_RenderClear(renderer);
+  SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+  SDL_RenderPresent(renderer);
+}
 
-      while (SDL_PollEvent(&event)) {
-        if (event.type == SDL_QUIT ||
-            (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE)) {
-              quit = true;
-            }
-      }
+bool Platform::ProcessInput(uint8_t* keys) {
+  bool quit = false;
+  SDL_Event event;
 
-      const uint8_t* state = SDL_GetKeyboardState(nullptr);
-      for (size_t i = 0; i < KEYMAP.size(); ++i) {
-        keys[i] = state[KEYMAP[i]];
-      }
+  while (SDL_PollEvent(&event)) {
+    if (event.type == SDL_QUIT ||
+        (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE)) {
+          quit = true;
+        }
+  }
 
-      return quit;
-    }
+  const uint8_t* state = SDL_GetKeyboardState(nullptr);
+  for (size_t i = 0; i < KEYMAP.size(); ++i) {
+    keys[i] = state[KEYMAP[i]];
+  }
 
-  private:
-    SDL_Window* window{};
-    SDL_Renderer* renderer{};
-    SDL_Texture* texture{};
-};
+  return quit;
+}
