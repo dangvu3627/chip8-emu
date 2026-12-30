@@ -231,9 +231,10 @@ void Chip8::OP_8xy4() {
 
   uint16_t sum = reg[Vx] + reg[Vy];
 
-  reg[0xF] = (sum > 255U) ? 1 : 0;
-
   reg[Vx] = sum & 0xFFu;
+
+  // Assign VF last to avoid overwrite
+  reg[0xF] = (sum > 255U) ? 1 : 0;
 }
 
 // Set Vx = Vx - Vy, set VF = NOT borrow
@@ -241,9 +242,12 @@ void Chip8::OP_8xy5() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
-  reg[0xF] = (reg[Vx] > reg[Vy]) ? 1 : 0;
+  uint8_t notBorrow = (reg[Vx] >= reg[Vy]) ? 1 : 0;
 
   reg[Vx] -= reg[Vy]; // underflow if Vx < Vy
+
+  // Assign VF last to avoid overwrite
+  reg[0xF] = notBorrow;
 }
 
 // Set Vx = Vx SHR 1
@@ -260,9 +264,12 @@ void Chip8::OP_8xy7() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
   uint8_t Vy = (opcode & 0x00F0u) >> 4u;
 
-  reg[0xF] = (reg[Vy] > reg[Vx]) ? 1 : 0;
+  uint8_t notBorrow = (reg[Vy] >= reg[Vx]) ? 1 : 0;
 
   reg[Vx] = reg[Vy] - reg[Vx]; 
+
+  // Assign VF last to avoid overwrite
+  reg[0xF] = notBorrow;
 }
 
 // Set Vx = Vx SHL 1
