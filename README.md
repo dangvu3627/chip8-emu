@@ -51,5 +51,5 @@ cmake --build build
 - ROM: Your game file. Some tested games are included below.
 
 ## Acknowledgements
-- Tutorials: [this one](https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/) and ![this one](https://austinmorlan.com/posts/chip8_emulator/#how-does-a-cpu-work). Thanks Austin Morlan for a very detailed explanation on low-level programming concepts!
-- Test suite: ![A comprehensive test suite from Timendus](https://github.com/Timendus/chip8-test-suite).
+- Tutorials: [this one](https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/) and [this one](https://austinmorlan.com/posts/chip8_emulator/#how-does-a-cpu-work). Thanks Austin Morlan for a very detailed explanation on low-level programming concepts!
+- Test suite: [A comprehensive test suite from Timendus](https://github.com/Timendus/chip8-test-suite).
