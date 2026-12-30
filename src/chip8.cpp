@@ -331,12 +331,12 @@ void Chip8::OP_Dxyn() {
   // No collision initially
   reg[0xF] = 0;
 
-  for (int row = 0; row < height; ++row) {
+  for (unsigned int row = 0; row < height; ++row) {
     if (yPos + row >= VIDEO_HEIGHT) break;
 
     uint8_t spriteByte = mem[index + row];
 
-    for (int col = 0; col < 8; ++col) {
+    for (unsigned int col = 0; col < 8; ++col) {
       if (xPos + col >= VIDEO_WIDTH) break;
 
       uint8_t spritePixel = spriteByte & (0x80 >> col); // Extract each bit
