@@ -21,7 +21,6 @@ int main(int argc, char **argv) {
     std::cout << "CPU Delay out of range, game will now run at 2ms delay\n";
   } // 500Hz fallback
 
-
   // Setup graphic interface
   Platform platform("CHIP-8 Emulator", VIDEO_WIDTH * videoScale, VIDEO_HEIGHT * videoScale, VIDEO_WIDTH, VIDEO_HEIGHT);
 

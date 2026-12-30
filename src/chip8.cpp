@@ -394,25 +394,31 @@ void Chip8::OP_Fx07() {
   reg[Vx] = delayTimer;
 }
 
-// Wait for key press, store value of key in Vx
+// Wait for key press & release, store value of key in Vx
 void Chip8::OP_Fx0A() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
-  bool keyPressed = false;
+  if (keyWait != 0xFFu) {
+    if (!keypad[keyWait]) {
+      reg[Vx] = keyWait;
+      return;
+    }
+
+    // Pressed & not release
+    pc -= 2;
+    return;
+  }
 
   for (uint8_t i = 0; i < 16; ++i) {
     if (keypad[i]) {
-      reg[Vx] = i;
-      keyPressed = true;
+      // Track pressed key
+      keyWait = i;
       break;
     }
   }
 
-  // Repeat this instruction if key not pressed
-  // to avoid freeze in emulator cycle
-  if (!keyPressed) {
-    pc -= 2;
-  }
+  // Halt instruction until pressed & released
+  pc -= 2; 
 }
 
 // Set delay timer = Vx
@@ -518,7 +524,7 @@ void Chip8::Cycle() {
 
 void Chip8::UpdateTimers() {
   waitForVblank = false;
-  
+
   // Decrement timer if set
   if (delayTimer > 0) {
     --delayTimer;

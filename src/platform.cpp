@@ -63,7 +63,7 @@ bool Platform::ProcessInput(uint8_t* keys) {
 
   const uint8_t* state = SDL_GetKeyboardState(nullptr);
   for (size_t i = 0; i < KEYMAP.size(); ++i) {
-    keys[i] = state[KEYMAP[i]];
+    keys[i] = state[KEYMAP[i]]; 
   }
 
   return quit;
