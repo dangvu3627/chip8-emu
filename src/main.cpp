@@ -12,7 +12,12 @@ int main(int argc, char **argv) {
   }
 
   int videoScale = std::stoi(argv[1]);
+
   float cycleDelay = std::stoi(argv[2]);
+  if (cycleDelay > 3) {
+    std::cout << "CPU Delay too long, game will now run at 2ms delay\n";
+  }
+
   char const* filename = argv[3];
 
   const float TIMER_DELAY_MS = 1000.0f / 60.0f; // 60Hz
