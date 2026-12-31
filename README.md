@@ -1,6 +1,6 @@
 # Classic CHIP-8 Emulator
 
-An C++ implementation of the 1970 COSMAC VIP CHIP-8.
+An C++ implementation of the 1977 COSMAC VIP CHIP-8.
 
 
 ## Demo
