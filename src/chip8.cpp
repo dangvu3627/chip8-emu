@@ -137,19 +137,18 @@ void Chip8::Table0() {
 
   uint8_t index = opcode & 0x000Fu;
   
-  if (index <= SMALL_SUBTABLE_SZ) {
-    ( (*this).*(table0[opcode & 0x000Fu]) ) ();
-  } else {
-    // Out-of-bound index call fallback instead 
-    OP_NULL();
+  if (index > SMALL_SUBTABLE_SZ) {
+    throw std::runtime_error("ROM opcoded does not exist");
   }
+
+  ( (*this).*(table0[opcode & 0x000Fu]) ) ();
 }
 
 void Chip8::Table8() {
  uint8_t index = opcode & 0x000Fu;
   
   if (index > SMALL_SUBTABLE_SZ) {
-    throw std::runtime_error("Invalid ROM opcode");
+    throw std::runtime_error("ROM opcode does not exist");
   }
   
   ( (*this).*(table8[opcode & 0x000Fu]) ) ();
@@ -159,7 +158,7 @@ void Chip8::TableE() {
    uint8_t index = opcode & 0x000Fu;
   
   if (index > SMALL_SUBTABLE_SZ) {
-    throw std::runtime_error("Invalid ROM opcode");
+    throw std::runtime_error("ROM opcode code does not exist");
   }
   
   ( (*this).*(tableE[opcode & 0x000Fu]) ) ();
@@ -169,7 +168,7 @@ void Chip8::TableF () {
   uint8_t index = opcode & 0x00FFu;
 
   if (index > LARGE_SUBTABLE_SZ) {
-    throw std::runtime_error("Invalid ROM opcode");
+    throw std::runtime_error("ROM opcode does not exist");
   }
   
   ( (*this).*(tableF[opcode & 0x00FFu]) ) (); 
