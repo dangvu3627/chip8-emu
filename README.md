@@ -68,6 +68,8 @@ cmake --build build
 - Delay: CPU cycle time in ms (how fast your game will run). You can choose any values from 0.1 to 3.
 - ROM: Your game file. Some tested games are [here](#tested-games).
 
+Hit Esc to exit the game 
+
 ## Tested Games
 Games: [kripod/chip8-roms](https://github.com/kripod/chip8-roms/).
 
