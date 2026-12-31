@@ -83,4 +83,4 @@ I tested with Pong and Tetris.
 - Test suite: [A comprehensive test suite from Timendus](https://github.com/Timendus/chip8-test-suite).
 
 ## License
-MIT, see [LICENSE](LICENSE].
+MIT, see [LICENSE](LICENSE).
