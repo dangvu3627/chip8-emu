@@ -523,12 +523,12 @@ void Chip8::Cycle() {
   ( (*this).*(table[(opcode & 0xF000u) >> 12u]) ) ();
 }
 
-void Chip8::updateSound(void (*setAudio)(bool)) {
+void Chip8::updateSound(void (*playAudio)(bool)) {
   if (soundTimer > 0) {
-    setAudio(false);
+    playAudio(true);
     --soundTimer;    
   } else {
-    setAudio(true);
+    playAudio(false);
   }
 }
 

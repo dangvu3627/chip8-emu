@@ -19,6 +19,7 @@ int main(int argc, char **argv) {
 
   if (cycleDelay > 3 || cycleDelay <= 0) {
     std::cout << "CPU Delay range [0.1, 2.0], emulator will now run at 2.0ms delay\n";
+    cycleDelay = 2.0f;
   } // 500Hz fallback
 
   // Setup graphic interface
@@ -48,7 +49,7 @@ int main(int argc, char **argv) {
       // Update internal state
       chip8.setVBlankFalse();
       chip8.updateDelayTimer();
-      chip8.updateSound(&platform.setAudio);
+      chip8.updateSound(&platform.playAudio);
       
       platform.UpdateDisplay(chip8.video, videoPitch);
 

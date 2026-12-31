@@ -80,8 +80,8 @@ bool Platform::ProcessInput(uint8_t* keys) {
   return quit;
 }
 
-void Platform::setAudio(bool isPause) {
-  SDL_PauseAudioDevice(audioDev, isPause ? 1 : 0);
+void Platform::playAudio(bool isPlay) {
+  SDL_PauseAudioDevice(audioDev, isPlay ? 0 : 1);
 }
 
 void Platform::audioCallback(void* userdata, uint8_t* stream, int len) {

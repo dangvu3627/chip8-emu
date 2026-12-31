@@ -17,7 +17,7 @@ class Chip8 {
     Chip8();
     void loadROM(char const* filename);
     void Cycle();
-    void updateSound(void (*setAudio)(bool));
+    void updateSound(void (*playAudio)(bool));
     void updateDelayTimer();
     void setVBlankFalse();
 

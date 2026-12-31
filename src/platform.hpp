@@ -16,7 +16,7 @@ class Platform {
 
     bool ProcessInput(uint8_t* keys);  
 
-    static void setAudio(bool isPause);
+    static void playAudio(bool isPause);
 
   private:
     SDL_Window* window{};
