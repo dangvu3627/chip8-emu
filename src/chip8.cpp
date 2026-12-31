@@ -525,10 +525,10 @@ void Chip8::Cycle() {
 
 void Chip8::updateSound(void (*setAudio)(bool)) {
   if (soundTimer > 0) {
-    setAudio(true);
+    setAudio(false);
     --soundTimer;    
   } else {
-    setAudio(false);
+    setAudio(true);
   }
 }
 
