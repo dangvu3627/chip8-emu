@@ -7,6 +7,8 @@
 
 const unsigned int START_ADDRESS = 0x200u;
 
+const unsigned int MAX_ROM_SZ = MEM_SZ - START_ADDRESS;
+
 const unsigned int FONTSET_START_ADDRESS = 0x50u;
 const unsigned int FONTSET_SZ = 16u * 5u;
 
@@ -182,11 +184,11 @@ void Chip8::OP_00E0() {
 
 // RET
 void Chip8::OP_00EE() {
-  --sp;
-  
-  if (0 > sp || 16 < sp) { 
+  if (16 <= sp) { 
     throw std::runtime_error("Invalid ROM instruction");
   }
+
+  --sp;
 
   pc = stack[sp];
 }
@@ -200,12 +202,12 @@ void Chip8::OP_1nnn() {
 
 // CALL addr
 void Chip8::OP_2nnn() {
-  uint16_t addr = opcode & 0x0FFFu;
-
-  if (0 > sp || 16 < sp) { 
+   if (16 <= sp) { 
     throw std::runtime_error("Invalid ROM instruction");
   }
-  
+
+  uint16_t addr = opcode & 0x0FFFu;
+
   stack[sp] = pc;
   ++sp;
   pc = addr;

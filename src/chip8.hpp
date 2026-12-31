@@ -3,8 +3,6 @@
 #include <cstdint>
 #include <random>
 
-const unsigned int MAX_ROM_SZ = 0xE01u;
-
 const unsigned int MEM_SZ = 4096U;
 const unsigned int REGISTER_COUNT = 16U;
 const unsigned int STACK_COUNT = 16U;
