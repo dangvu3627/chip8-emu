@@ -470,6 +470,7 @@ void Chip8::OP_Fx0A() {
   if (keyWait != 0xFFu) {
     if (!keypad[keyWait]) {
       reg[Vx] = keyWait;
+      keyWait = 0xFFu;
       return;
     }
 
