@@ -70,7 +70,7 @@ int main(int argc, char **argv) {
         std::cerr << "Fatal error: " << e.what() << '\n';
         return EXIT_FAILURE;
       }
-  
+      
       lastCycleTime = currentTime;
 		}
 	}
