@@ -27,7 +27,7 @@ This implementation had all 35 opcodes and modified to match original CHIP-8 qui
 - Shifting                 (opcode: 8xy6/8xyE)
 - Jumping                  (opcode: Bnnn/Bxnn)
 
-Audio is currently not implemented.
+Audio is implemented with a beep tone A4.
 
 ### Prerequisites
 - CMake 3.16+, C++ 17
