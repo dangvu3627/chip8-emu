@@ -65,11 +65,13 @@ cmake --build build
 ./build/chip8 [Scale] [Delay] [ROM]
 ```
 - Scale: Sizing display window. I found 10-20 is a good value.
-- Delay: CPU cycle time in ms (how fast your game will run). You can choose any values from 0 to 3.
+- Delay: CPU cycle time in ms (how fast your game will run). You can choose any values from 0.1 to 3.
 - ROM: Your game file. Some tested games are [here](#tested-games).
 
 ## Tested Games
-ROMs are available from [kripod/chip8-roms](https://github.com/kripod/chip8-roms/).
+Games: [kripod/chip8-roms](https://github.com/kripod/chip8-roms/).
+
+I tested with Pong and Tetris.
 
 | Game | Controls |
 |---|---|
