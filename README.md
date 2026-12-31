@@ -1,13 +1,13 @@
 # Classic CHIP-8 Emulator
 
-An C++ implementation of the 1977 COSMAC VIP CHIP-8.
+A C++ implementation of the 1977 COSMAC VIP CHIP-8.
 
 
 ## Demo
 ![Pong and Tetris demo on the emulator](media/chip8-demo.gif)
 
 ## Features
-Display is in simple black & white, I haven't experimented with other color pallete yet.
+Display is in simple black & white, I haven't experimented with other color palette yet.
 
 Keyboard input is configured as:
 ```bash
@@ -21,7 +21,7 @@ Some games seem to have different keybinds and won't work with current configura
 
 This implementation had all 35 opcodes and modified to match original CHIP-8 quirks as shown in the test below:
 - Reset Register VF        (opcode: 8xy1/8xy2/8xy3)
-- Incremennt index memory  (opcode: Fx55/Fx65)
+- Increment index memory  (opcode: Fx55/Fx65)
 - Cap display rate at 60Hz (modified game timer)
 - Screen clipping          (opcode: Dxyn)
 - Shifting                 (opcode: 8xy6/8xyE)
@@ -39,7 +39,7 @@ This test ensures core logic and specify quirks match Classic Chip-8
 ## What I found
 I followed [Morlan's guide](#acknowledgements) to implement the core logic. However, for the sake of simplicity of the guide, there were bugs.
 
-I found these with [Timendus's test suite](#acknowledgements) and added: 
+I found these with [Timendus's test suite](#acknowledgements) and by reviewing code. I added: 
 - Write and read from memory safeguard
 - Carry register (VF) overwrite bug fix
 - File open safeguard
@@ -54,8 +54,8 @@ Overall, my implementation added safer guardrail on top of a well-documented and
 
 ## Building & Installation
 ```bash
-git clone [this]
-cd [this]
+git clone https://github.com/dangvu3627/chip8-emu.git
+cd chip8-emu
 cmake -B build
 cmake --build build
 ```
