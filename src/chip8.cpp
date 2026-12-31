@@ -177,7 +177,7 @@ void Chip8::TableF () {
 }
 
 void Chip8::OP_NULL() {
-  throw std::runtime_error("ROM opcoded does not exist");
+  throw std::runtime_error("ROM opcode does not exist");
 }
 
 // CLS
@@ -187,11 +187,11 @@ void Chip8::OP_00E0() {
 
 // RET
 void Chip8::OP_00EE() {
+  --sp;
+
   if (16 <= sp) { 
     throw std::runtime_error("Invalid ROM instruction");
   }
-
-  --sp;
 
   pc = stack[sp];
 }
