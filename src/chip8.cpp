@@ -131,7 +131,7 @@ void Chip8::loadROM(char const* filename) {
 }
 
 uint8_t Chip8::readMem(uint16_t loc) {
-  if (loc > MEM_SZ) {
+  if (loc >= MEM_SZ) {
     throw std::runtime_error("Read outside allocated memory");
   }
 
@@ -139,7 +139,7 @@ uint8_t Chip8::readMem(uint16_t loc) {
 }
 
 void Chip8::writeMem(uint16_t loc, uint8_t content) {
-  if (loc > MEM_SZ) {
+  if (loc >= MEM_SZ) {
     throw std::runtime_error("Write outside allocated memory");
   }
 
@@ -546,7 +546,7 @@ void Chip8::OP_Fx33() {
   uint8_t value = reg[Vx];
 
   for (int i = 2; i >= 0; --i) {
-    writeMem(index + i, value & 10);    
+    writeMem(index + i, value % 10);    
     value /= 10;
   }
 }
