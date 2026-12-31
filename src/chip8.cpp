@@ -125,6 +125,8 @@ void Chip8::loadROM(char const* filename) {
 
     // Free buffer
     delete[] buffer;
+  } else {
+    throw std::runtime_error("Cannot open ROM");
   }
 }
 
