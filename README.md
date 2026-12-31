@@ -81,3 +81,6 @@ I tested with Pong and Tetris.
 ## Acknowledgements
 - Tutorials: [Muller's post](https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/) and [Austin Morlan's blog post](https://austinmorlan.com/posts/chip8_emulator/#how-does-a-cpu-work). Thanks Austin Morlan for a very detailed explanation on low-level programming concepts!
 - Test suite: [A comprehensive test suite from Timendus](https://github.com/Timendus/chip8-test-suite).
+
+## License
+MIT, see [LICENSE](LICENSE].
