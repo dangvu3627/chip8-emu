@@ -61,6 +61,10 @@ class Chip8 {
     
     void OP_NULL(); // Fallback that do nothing
 
+    // Read & write mem
+    void writeMem(uint16_t loc, uint8_t content);
+    uint8_t readMem(uint16_t loc);
+
     // Fcn ptr sub-table caller
     void Table0();
     void Table8();

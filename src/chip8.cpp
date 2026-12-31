@@ -130,6 +130,22 @@ void Chip8::loadROM(char const* filename) {
   }
 }
 
+uint8_t Chip8::readMem(uint16_t loc) {
+  if (loc > MEM_SZ) {
+    throw std::runtime_error("Read outside allocated memory");
+  }
+
+  return mem[loc];
+}
+
+void Chip8::writeMem(uint16_t loc, uint8_t content) {
+  if (loc > MEM_SZ) {
+    throw std::runtime_error("Write outside allocated memory");
+  }
+
+  mem[loc] = content;
+}
+
 void Chip8::Table0() {
   // Basically call the right opcode function
   // (*this) is Chip8
@@ -413,7 +429,7 @@ void Chip8::OP_Dxyn() {
   for (unsigned int row = 0; row < height; ++row) {
     if (yPos + row >= VIDEO_HEIGHT) break;
 
-    uint8_t spriteByte = mem[index + row];
+    uint8_t spriteByte = readMem(index + row);
 
     for (unsigned int col = 0; col < 8; ++col) {
       if (xPos + col >= VIDEO_WIDTH) break;
@@ -530,7 +546,7 @@ void Chip8::OP_Fx33() {
   uint8_t value = reg[Vx];
 
   for (int i = 2; i >= 0; --i) {
-    mem[index + i] = value % 10;
+    writeMem(index + i, value & 10);    
     value /= 10;
   }
 }
@@ -541,7 +557,7 @@ void Chip8::OP_Fx55() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
   for (int i = 0; i <= Vx; ++i) {
-    mem[index + i] = reg[i];
+    writeMem(index + i, reg[i]);
   }
 
   index += Vx + 1;
@@ -553,7 +569,7 @@ void Chip8::OP_Fx65() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
   for (int i = 0; i <= Vx; ++i) {
-    reg[i] = mem[index + i];
+    reg[i] = readMem(index + i);
   }
 
   index += Vx + 1;
@@ -563,7 +579,7 @@ void Chip8::Cycle() {
   if (waitForVblank) return;
   
   // Fetch
-  opcode = (mem[pc] << 8u) | mem[pc + 1];
+  opcode = (readMem(pc) << 8u) | readMem(pc + 1);
 
   // Increment pc by 2 (move to next instruction)
   pc += 2;
