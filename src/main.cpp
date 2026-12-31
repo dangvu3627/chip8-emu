@@ -44,8 +44,13 @@ int main(int argc, char **argv) {
     (currentTime - lastTimerTime).count();
     if (timerDt > TIMER_DELAY_MS) {     
       quit = platform.ProcessInput(chip8.keypad);
-      chip8.UpdateTimers();  
-      platform.Update(chip8.video, videoPitch);
+      
+      // Update internal state
+      chip8.setVBlankFalse();
+      chip8.updateDelayTimer();
+      chip8.updateSound(&platform.setAudio);
+      
+      platform.UpdateDisplay(chip8.video, videoPitch);
 
       lastTimerTime = currentTime;
     }

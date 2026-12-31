@@ -1,4 +1,5 @@
 #include "chip8.hpp"
+#include "platform.hpp"
 #include <fstream>
 #include <chrono>
 
@@ -522,15 +523,21 @@ void Chip8::Cycle() {
   ( (*this).*(table[(opcode & 0xF000u) >> 12u]) ) ();
 }
 
-void Chip8::UpdateTimers() {
-  waitForVblank = false;
+void Chip8::updateSound(void (*setAudio)(bool)) {
+  if (soundTimer > 0) {
+    setAudio(true);
+    --soundTimer;    
+  } else {
+    setAudio(false);
+  }
+}
 
-  // Decrement timer if set
+void Chip8::updateDelayTimer() {
   if (delayTimer > 0) {
     --delayTimer;
   }
+}
 
-  if (soundTimer > 0) {
-    --soundTimer;
-  }
+void Chip8::setVBlankFalse() {
+  waitForVblank = false;
 }

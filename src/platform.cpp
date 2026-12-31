@@ -24,7 +24,7 @@ constexpr std::array<SDL_Scancode, 16> KEYMAP = {
 
 
 Platform::Platform(char const* title, int windowWidth, int windowHeight, int textureWidth, int textureHeight) {
-  SDL_Init(SDL_INIT_VIDEO);
+  SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
 
   window = SDL_CreateWindow(
     title, 0, 0, windowWidth, windowHeight, SDL_WINDOW_SHOWN);
@@ -34,16 +34,27 @@ Platform::Platform(char const* title, int windowWidth, int windowHeight, int tex
 
   texture = SDL_CreateTexture(
     renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, textureWidth, textureHeight);
+
+    SDL_AudioSpec desired{
+      .freq = 44100, 
+      .format = AUDIO_S16SYS, 
+      .channels = 1, 
+      .samples = 1024, 
+      .callback = &audioCallback, 
+      .userdata = this};
+
+    audioDev = SDL_OpenAudioDevice(nullptr, 0, &desired, nullptr, 0);
 }
 
 Platform::~Platform() {
+  SDL_CloseAudioDevice(audioDev);
   SDL_DestroyTexture(texture);
   SDL_DestroyRenderer(renderer);
   SDL_DestroyWindow(window);
   SDL_Quit();
 }
 
-void Platform::Update(void const* buffer, int pitch) {
+void Platform::UpdateDisplay(void const* buffer, int pitch) {
   SDL_UpdateTexture(texture, nullptr, buffer, pitch);
   SDL_RenderClear(renderer);
   SDL_RenderCopy(renderer, texture, nullptr, nullptr);
@@ -67,4 +78,30 @@ bool Platform::ProcessInput(uint8_t* keys) {
   }
 
   return quit;
+}
+
+void Platform::setAudio(bool isPause) {
+  SDL_PauseAudioDevice(audioDev, isPause ? 1 : 0);
+}
+
+void Platform::audioCallback(void* userdata, uint8_t* stream, int len) {
+  auto* platform = static_cast<Platform*>(userdata);
+  auto* buffer = reinterpret_cast<int16_t*>(stream);
+
+  int sampleCount = len / sizeof(int16_t);
+  
+  const int sampleRate = 44100; // 44.1kHz
+  const int toneHz = 440; // A4 note
+  const int16_t amplitude = 3000;
+  const int period = sampleRate / toneHz;
+  const int halfPeriod = period / 2;
+  
+
+  for (int i = 0; i < sampleCount; ++i) {
+    // Square wave generation
+    buffer[i] = ((platform->sampleIndex / halfPeriod) % 2 == 0) ? amplitude : -amplitude;
+    
+    // Mod internal counter to prevent sound glitch and overflow
+    platform->sampleIndex = (platform->sampleIndex + 1) % period;
+  }
 }
