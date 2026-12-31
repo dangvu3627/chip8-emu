@@ -4,7 +4,9 @@ A C++ implementation of the 1977 COSMAC VIP CHIP-8.
 
 
 ## Demo
-[![Pong and Tetris demo on the emulator](media/chip8-demo.gif)]([media/chip8-demo.mp4](https://github.com/user-attachments/assets/826cd5ca-3776-42fe-be26-37a43695e5fb))
+[![Pong and Tetris demo on the emulator](media/chip8-demo.gif)]([media/chip8-demo.mp4](https://github.com/user-attachments/assets/2f3262d7-c135-4ac6-bce9-bc1b54a9796b)
+
+
 (click to play with sound)
 ## Features
 Display is in simple black & white, I haven't experimented with other color palette yet.
