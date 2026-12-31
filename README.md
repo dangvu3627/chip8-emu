@@ -49,8 +49,8 @@ I found these with [Timendus's test suite](#acknowledgements) and by reviewing c
 Overall, my implementation added safer guardrail on top of a well-documented and well-built core implementation.
 
 ### Prerequisites
-- CMake 3.16+, C++ 17
-- [SDL2](https://github.com/libsdl-org/SDL.git)
+- CMake 3.16+, C++ 20
+- [SDL2](https://github.com/libsdl-org/SDL.git) is optional. If it isn't installed, CMake will download it. (first build will take longer)
 
 ## Building & Installation
 ```bash
@@ -59,6 +59,8 @@ cd chip8-emu
 cmake -B build
 cmake --build build
 ```
+
+Tested on MacOS and Linux.
 
 ## Usage
 ```bash
