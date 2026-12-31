@@ -2,6 +2,8 @@
 #include "platform.hpp"
 #include <fstream>
 #include <chrono>
+#include <iostream>
+#include <stdexcept>
 
 const unsigned int START_ADDRESS = 0x200u;
 
@@ -57,13 +59,13 @@ Chip8::Chip8()
   table[0xF] = &Chip8::TableF;
 
   // Initialize sub-table to fallback
-  for (size_t i = 0; i <= 0xE; ++i) {
+  for (size_t i = 0; i <= SMALL_SUBTABLE_SZ; ++i) {
     table0[i] = &Chip8::OP_NULL;
     table8[i] = &Chip8::OP_NULL;
     tableE[i] = &Chip8::OP_NULL;
   }
 
-  for (size_t i = 0; i <= 0x65; ++i) {
+  for (size_t i = 0; i <= LARGE_SUBTABLE_SZ; ++i) {
     tableF[i] = &Chip8::OP_NULL;
   }
 
@@ -102,6 +104,11 @@ void Chip8::loadROM(char const* filename) {
   if (file.is_open()) {
     // Get size and allocate buffer
     std::streampos size = file.tellg();
+
+    if (size > MAX_ROM_SZ) {
+      throw std::runtime_error("ROM file too big");
+    }
+
     char* buffer = new char[size];
 
     // Read from beginning of file
@@ -119,6 +126,55 @@ void Chip8::loadROM(char const* filename) {
   }
 }
 
+void Chip8::Table0() {
+  // Basically call the right opcode function
+  // (*this) is Chip8
+  // *table0[...] is the OP_0.. func
+  // rightmost () calls the function
+  // E.g: (Chip8.OP_00E0) () -> Function call 
+
+  uint8_t index = opcode & 0x000Fu;
+  
+  if (index <= SMALL_SUBTABLE_SZ) {
+    ( (*this).*(table0[opcode & 0x000Fu]) ) ();
+  } else {
+    // Out-of-bound index call fallback instead 
+    OP_NULL();
+  }
+}
+
+void Chip8::Table8() {
+ uint8_t index = opcode & 0x000Fu;
+  
+  if (index > SMALL_SUBTABLE_SZ) {
+    throw std::runtime_error("Invalid ROM opcode");
+  }
+  
+  ( (*this).*(table8[opcode & 0x000Fu]) ) ();
+}
+
+void Chip8::TableE() {
+   uint8_t index = opcode & 0x000Fu;
+  
+  if (index > SMALL_SUBTABLE_SZ) {
+    throw std::runtime_error("Invalid ROM opcode");
+  }
+  
+  ( (*this).*(tableE[opcode & 0x000Fu]) ) ();
+}
+
+void Chip8::TableF () {
+  uint8_t index = opcode & 0x00FFu;
+
+  if (index > LARGE_SUBTABLE_SZ) {
+    throw std::runtime_error("Invalid ROM opcode");
+  }
+  
+  ( (*this).*(tableF[opcode & 0x00FFu]) ) (); 
+}
+
+void Chip8::OP_NULL() {}
+
 // CLS
 void Chip8::OP_00E0() {
   memset(video, 0, sizeof(video));
@@ -127,6 +183,11 @@ void Chip8::OP_00E0() {
 // RET
 void Chip8::OP_00EE() {
   --sp;
+  
+  if (0 > sp || 16 < sp) { 
+    throw std::runtime_error("Invalid ROM instruction");
+  }
+
   pc = stack[sp];
 }
 
@@ -140,6 +201,10 @@ void Chip8::OP_1nnn() {
 // CALL addr
 void Chip8::OP_2nnn() {
   uint16_t addr = opcode & 0x0FFFu;
+
+  if (0 > sp || 16 < sp) { 
+    throw std::runtime_error("Invalid ROM instruction");
+  }
   
   stack[sp] = pc;
   ++sp;
@@ -368,9 +433,10 @@ void Chip8::OP_Dxyn() {
 
 // Skip next instruction if key w value of Vx is pressed
 void Chip8::OP_Ex9E() {
-  uint8_t Vx = (opcode & 0x0F00) >> 8u;
+  uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
-  uint8_t key = reg[Vx];
+  // Only look at the 4 low bit
+  uint8_t key = reg[Vx] & 0x0Fu;
 
   if (keypad[key]) {
     pc += 2;
@@ -381,7 +447,7 @@ void Chip8::OP_Ex9E() {
 void Chip8::OP_ExA1() {
   uint8_t Vx = (opcode & 0x0F00u) >> 8u;
 
-  uint8_t key = reg[Vx];
+  uint8_t key = reg[Vx] & 0x0Fu;
 
   if (!keypad[key]) {
     pc += 2;
@@ -486,29 +552,6 @@ void Chip8::OP_Fx65() {
 
   index += Vx + 1;
 }
-
-void Chip8::Table0() {
-  // Basically call the right opcode function
-  // (*this) is Chip8
-  // *table0[...] is the OP_0.. func
-  // rightmost () calls the function
-  // E.g: (Chip8.OP_00E0) () -> Function call 
-  ( (*this).*(table0[opcode & 0x000Fu]) ) ();
-}
-
-void Chip8::Table8() {
-  ( (*this).*(table8[opcode & 0x000Fu]) ) ();
-}
-
-void Chip8::TableE() {
-  ( (*this).*(tableE[opcode & 0x000Fu]) ) ();
-}
-
-void Chip8::TableF () {
-  ( (*this).*(tableF[opcode & 0x00FFu]) ) ();
-}
-
-void Chip8::OP_NULL() {}
 
 void Chip8::Cycle() {
   if (waitForVblank) return;

@@ -8,7 +8,7 @@
 int main(int argc, char **argv) {
   if (argc != 4) {
     std::cerr << "Usage " << argv[0] << " <Scale> <Delay> <ROM>\n";
-    std::exit(EXIT_FAILURE);
+    return EXIT_FAILURE;
   }
 
   int videoScale = std::stoi(argv[1]);
@@ -29,7 +29,12 @@ int main(int argc, char **argv) {
   Chip8 chip8;
 
   // Setup game file
-  chip8.loadROM(filename);
+  try {
+    chip8.loadROM(filename);
+  } catch (const std::runtime_error& e) {
+    std::cerr << "Fatal error: " << e.what() <<'\n';
+    return EXIT_FAILURE;
+  }
   
   int videoPitch = sizeof(chip8.video[0]) * VIDEO_WIDTH;
 
@@ -59,8 +64,13 @@ int main(int argc, char **argv) {
     float cycleDt = std::chrono::duration<float, std::milli>
     (currentTime - lastCycleTime).count();
 		if (cycleDt > cycleDelay) {   
-			chip8.Cycle();
-
+			try {
+        chip8.Cycle();
+      } catch (const std::runtime_error& e) {
+        std::cerr << "Fatal error: " << e.what() << '\n';
+        return EXIT_FAILURE;
+      }
+  
       lastCycleTime = currentTime;
 		}
 	}

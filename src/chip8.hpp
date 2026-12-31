@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <random>
 
+const unsigned int MAX_ROM_SZ = 0xE01u;
 
 const unsigned int MEM_SZ = 4096U;
 const unsigned int REGISTER_COUNT = 16U;
@@ -10,6 +11,9 @@ const unsigned int STACK_COUNT = 16U;
 const unsigned int KEYPAD_COUNT = 16U;
 const unsigned int VIDEO_WIDTH = 64U;
 const unsigned int VIDEO_HEIGHT = 32U;
+
+const unsigned int SMALL_SUBTABLE_SZ = 0xE;
+const unsigned int LARGE_SUBTABLE_SZ = 0x65;
 
 
 class Chip8 {
@@ -35,7 +39,7 @@ class Chip8 {
     uint8_t delayTimer {};
     uint8_t soundTimer {};
     bool waitForVblank {};
-    uint8_t keyWait{0xFFu};
+    uint8_t keyWait{0xFFu}; // Flag for keyboard pressed & released
 
     std::default_random_engine randGen;
     std::uniform_int_distribution<uint8_t> randByte;
