@@ -19,7 +19,7 @@ ZXCV
 
 Some games seem to have different keybinds and won't work with current configuration, I will have a look into it soon.
 
-This implementation had all 35 opcodes and modified to match original CHIP-8 quirks as shown in the test below:
+This implementation had 34 opcodes (omitted 0nnn) and modified to match original CHIP-8 quirks as shown in the test below:
 - Reset Register VF        (opcode: 8xy1/8xy2/8xy3)
 - Increment index memory  (opcode: Fx55/Fx65)
 - Cap display rate at 60Hz (modified game timer)
